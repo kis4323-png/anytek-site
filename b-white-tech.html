@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
+<title>에니텍시스 · B 화이트 테크</title>
+<meta name="description" content="(주)에니텍시스 — 전자정부 민원발급기, 신재생에너지 풍력·하이브리드 가로등, 스마트 보건 키오스크">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* ── TWEAK ZONE ── */
+:root{
+  --bg:#f3f6fc; --card:#ffffff; --ink:#0b1430; --mute:#5b6787; --line:#dfe6f3;
+  --blue:#1f5eff; --blue2:#0a2a8a; --cyan:#00b8e6; --green:#10b981;
+  --sh:0 1px 2px rgba(15,30,80,.06),0 12px 32px rgba(15,30,80,.08);
+  --r:22px; --max:1200px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Pretendard Variable',Pretendard,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;word-break:keep-all;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+svg{display:block;max-width:100%}
+.en{font-family:'Space Grotesk','Pretendard Variable',sans-serif}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+@media(max-width:640px){.wrap{padding:0 16px}}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}.reveal.in{opacity:1;transform:none}
+
+/* 머리글 */
+header{position:fixed;inset:0 0 auto;z-index:50;transition:.3s}
+header.scrolled{background:rgba(255,255,255,.86);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+.hd{display:flex;align-items:center;gap:24px;height:74px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo .mk{width:36px;height:36px;border-radius:11px;background:conic-gradient(from 210deg,var(--blue),var(--cyan),var(--blue));display:grid;place-items:center}
+.logo b{font-size:19px;letter-spacing:.01em}.logo b i{font-style:normal;color:var(--blue)}
+.logo small{display:block;font-size:11px;color:var(--mute);margin-top:-3px}
+nav.gnb{display:flex;gap:2px;margin-left:auto;padding:5px;border-radius:14px;background:rgba(255,255,255,.7);border:1px solid var(--line);backdrop-filter:blur(8px)}
+nav.gnb a{padding:8px 14px;border-radius:10px;font-size:14.5px;font-weight:500;color:#34405f}
+nav.gnb a:hover{background:#eef3ff;color:var(--blue)}
+.hcta{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:12px;background:var(--ink);color:#fff;font-weight:600;font-size:14px;white-space:nowrap}
+.mbtn{display:none;margin-left:auto;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.mbtn span{display:block;width:18px;height:2px;background:var(--ink);margin:4px auto;border-radius:2px;transition:.3s}
+.menu-open .mbtn span:nth-child(1){transform:translateY(6px) rotate(45deg)}.menu-open .mbtn span:nth-child(2){opacity:0}.menu-open .mbtn span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+.mnav{display:none}
+@media(max-width:1000px){nav.gnb,.hd .hcta{display:none}.mbtn{display:block}
+  .mnav{display:block;position:fixed;top:74px;inset-inline:0;bottom:0;background:rgba(255,255,255,.98);padding:16px;opacity:0;visibility:hidden;transition:.3s;z-index:49;overflow-y:auto}
+  .menu-open .mnav{opacity:1;visibility:visible}
+  .mnav a{display:flex;justify-content:space-between;padding:18px 8px;border-bottom:1px solid var(--line);font-size:18px;font-weight:600}
+  .mnav .hcta{justify-content:center;margin-top:24px;padding:16px;font-size:16px;border:0}}
+
+/* 히어로: 가운데 큰 제목 + 기기 + 유리 카드 */
+.hero{position:relative;padding:150px 0 70px;text-align:center;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;
+  background:radial-gradient(800px 420px at 50% 0,rgba(31,94,255,.16),transparent 70%),radial-gradient(600px 400px at 90% 60%,rgba(0,184,230,.12),transparent 70%);}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(31,94,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(31,94,255,.07) 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(ellipse at 50% 30%,#000 20%,transparent 70%)}
+.kick{font-family:'Space Grotesk';font-style:italic;color:var(--blue);font-size:clamp(16px,2vw,22px);display:flex;align-items:center;justify-content:center;gap:14px}
+.kick::before,.kick::after{content:"";width:48px;height:1px;background:linear-gradient(90deg,transparent,var(--blue))}
+.kick::after{transform:scaleX(-1)}
+.hero h1{font-size:clamp(34px,6vw,72px);line-height:1.12;letter-spacing:-.04em;font-weight:800;margin:16px auto 18px;max-width:900px}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--blue),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{color:var(--mute);font-size:clamp(16px,1.7vw,19px);max-width:640px;margin:0 auto}
+.btns{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:15px 24px;border-radius:14px;font-weight:600;transition:.2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.pri{background:var(--blue);color:#fff;box-shadow:0 10px 30px rgba(31,94,255,.35)}
+.btn.ghost{background:#fff;border:1px solid var(--line)}
+
+.device{position:relative;max-width:880px;margin:56px auto 0}
+.screen{border-radius:22px 22px 6px 6px;background:#0b1430;padding:12px;box-shadow:0 40px 80px rgba(10,30,90,.25)}
+.screen-in{border-radius:12px;background:linear-gradient(160deg,#10204f,#081230);aspect-ratio:16/8.6;padding:18px;display:grid;grid-template-columns:1.4fr 1fr;grid-template-rows:1fr auto;gap:14px;text-align:left;color:#fff;overflow:hidden}
+.base{height:16px;margin:0 -5%;border-radius:0 0 20px 20px;background:linear-gradient(#cfd8ea,#9eabc6);box-shadow:0 20px 30px rgba(10,30,90,.15)}
+.s-h{font-size:clamp(14px,2vw,22px);font-weight:700;line-height:1.3}
+.s-p{font-size:clamp(10px,1.1vw,12px);color:#9fb0d8;margin-top:6px}
+.s-btn{display:inline-block;margin-top:12px;font-size:11px;padding:6px 12px;border-radius:8px;background:var(--blue)}
+.s-chart{border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);padding:10px;display:flex;flex-direction:column}
+.s-chart small{font-size:10px;color:#9fb0d8}.s-chart b{font-size:clamp(14px,2vw,20px);color:#5fe1ff}
+.s-bars{display:flex;align-items:flex-end;gap:5px;flex:1;margin-top:8px}
+.s-bars i{flex:1;border-radius:3px 3px 0 0;background:linear-gradient(#5fe1ff,#1f5eff);transform-origin:bottom;animation:grow 1.4s both}
+@keyframes grow{from{transform:scaleY(0)}}
+.s-row{grid-column:1/-1;display:flex;gap:10px}
+.s-row span{flex:1;font-size:clamp(9px,1vw,11px);padding:8px;border-radius:8px;background:rgba(255,255,255,.06);color:#c4d0ee;text-align:center}
+
+.glass{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:960px;margin:-40px auto 0;position:relative}
+.g{background:rgba(255,255,255,.75);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.9);border-radius:18px;padding:20px 16px;box-shadow:var(--sh);transition:.3s}
+.g:hover{transform:translateY(-6px)}
+.g.on{background:linear-gradient(150deg,var(--blue),var(--blue2));color:#fff;border-color:transparent}
+.g .ic{width:44px;height:44px;margin:0 auto 10px;border-radius:12px;display:grid;place-items:center;background:#eef3ff;color:var(--blue)}
+.g.on .ic{background:rgba(255,255,255,.18);color:#fff}
+.g b{display:block;font-size:16px}
+.g span{font-size:13px;color:var(--mute)}.g.on span{color:#cfdcff}
+.strip{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 28px;margin-top:36px;color:#7b88a8;font-size:13px;letter-spacing:.2em}
+@media(max-width:800px){.glass{grid-template-columns:repeat(2,1fr);margin-top:20px}.screen-in{grid-template-columns:1fr}.s-chart{display:none}}
+
+/* 숫자 */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;background:var(--card);border-radius:var(--r);box-shadow:var(--sh);margin-top:56px;overflow:hidden}
+.stat{padding:28px 22px;border-right:1px solid var(--line)}.stat:last-child{border:0}
+.stat b{display:block;font-size:clamp(28px,3.4vw,42px);line-height:1.1;color:var(--blue2)}
+.stat span{color:var(--mute);font-size:14px}
+@media(max-width:800px){.stats{grid-template-columns:1fr 1fr}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+
+section{padding:100px 0}
+@media(max-width:640px){section{padding:68px 0}}
+.sh{text-align:center;max-width:720px;margin:0 auto 48px}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.16em;color:var(--blue);padding:6px 12px;border-radius:99px;background:#e8efff}
+.sh h2{font-size:clamp(28px,3.8vw,46px);letter-spacing:-.035em;line-height:1.25;margin:14px 0 12px}
+.sh p{color:var(--mute)}
+
+/* 사업 탭형 벤토 */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.b{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:30px;position:relative;overflow:hidden;transition:.3s}
+.b:hover{transform:translateY(-4px)}
+.b h3{font-size:22px;letter-spacing:-.02em;margin:10px 0 8px}
+.b p{color:var(--mute);font-size:15px}
+.b .lbl{font-size:12px;font-weight:700;color:var(--blue);letter-spacing:.1em}
+.b.big{grid-column:span 4;grid-row:span 2;background:linear-gradient(150deg,#0b1d5c,#0a1233);color:#fff;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end}
+.b.big p{color:#a9b8e0}.b.big .lbl{color:#5fe1ff}
+.b.big .list{display:grid;gap:8px;margin-top:22px}
+.b.big .list a{display:flex;justify-content:space-between;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);font-size:15px}
+.b.big .list a:hover{background:rgba(95,225,255,.15)}
+.b.big svg{width:150px}
+.b.mid{grid-column:span 2}
+.b.half{grid-column:span 3}
+.b .arrow{position:absolute;right:22px;top:22px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#eef3ff;color:var(--blue)}
+.b.green .lbl{color:var(--green)}.b.green .arrow{background:#e6f9f2;color:var(--green)}
+@media(max-width:900px){.bento{grid-template-columns:1fr 1fr}.b.big,.b.half{grid-column:1/-1}.b.mid{grid-column:span 1}.b.big{grid-template-columns:1fr}.b.big svg{display:none}}
+@media(max-width:560px){.b.mid{grid-column:1/-1}.b{padding:24px 20px}}
+
+/* 대표 제품 특징 */
+.kio-sec{background:linear-gradient(180deg,#fff,var(--bg))}
+.kgrid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.kart{position:relative;aspect-ratio:1;border-radius:32px;background:radial-gradient(circle at 50% 40%,#dfe9ff,#f3f6fc 70%);display:grid;place-items:center;overflow:hidden}
+.kart svg{width:44%}
+.ring{position:absolute;border:1px dashed rgba(31,94,255,.3);border-radius:50%;animation:rot 30s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+.badge{position:absolute;background:#fff;border-radius:14px;padding:10px 14px;box-shadow:var(--sh);font-size:13px;font-weight:600;display:flex;gap:8px;align-items:center}
+.badge i{font-style:normal;width:26px;height:26px;border-radius:8px;background:#eef3ff;color:var(--blue);display:grid;place-items:center}
+.klist{display:grid;gap:14px;margin-top:28px}
+.ki{display:flex;gap:16px;padding:18px;border-radius:16px;background:var(--card);box-shadow:var(--sh)}
+.ki .n{flex:none;width:40px;height:40px;border-radius:12px;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:700}
+.ki b{font-size:16.5px}.ki p{font-size:14.5px;color:var(--mute)}
+.kgrid h2{font-size:clamp(28px,3.6vw,42px);letter-spacing:-.035em;line-height:1.25;margin:14px 0}
+.kgrid>div>p{color:var(--mute)}
+@media(max-width:900px){.kgrid{grid-template-columns:1fr;gap:32px}.kart{max-width:440px;width:100%;margin:0 auto}}
+@media(max-width:480px){.badge{font-size:11.5px;padding:8px 10px}}
+
+/* 에너지 */
+.en-sec{background:#06122e;color:#fff;border-radius:40px;margin:0 16px;position:relative;overflow:hidden}
+.en-sec .tag{background:rgba(16,185,129,.15);color:#4ff0b6}
+.en-sec .sh p{color:#9fb0d8}
+.en-g{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.mdl{border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:24px;background:rgba(255,255,255,.04);transition:.3s}
+.mdl:hover{border-color:#4ff0b6;background:rgba(79,240,182,.06)}
+.mdl .nm{font-size:13px;color:#9fb0d8}
+.mdl .kw{font-size:clamp(36px,4vw,52px);font-weight:700;line-height:1;margin:10px 0 16px;background:linear-gradient(#fff,#4ff0b6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mdl dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:13.5px}
+.mdl dt{color:#7f90bb}.mdl dd{text-align:right}
+.fan{position:absolute;right:-60px;top:-60px;width:320px;opacity:.12;animation:rot 14s linear infinite}
+.en-more{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+.en-more div{border-radius:20px;padding:22px;background:linear-gradient(140deg,rgba(31,94,255,.25),rgba(16,185,129,.12));border:1px solid rgba(255,255,255,.08)}
+.en-more b{display:block;font-size:17px}.en-more span{font-size:14px;color:#b5c3e6}
+@media(max-width:900px){.en-g{grid-template-columns:1fr 1fr}.en-more{grid-template-columns:1fr}.en-sec{border-radius:28px;margin:0 8px}}
+@media(max-width:480px){.en-g{grid-template-columns:1fr}}
+
+/* 성과 + 인증 */
+.ach{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.ac{background:var(--card);border-radius:20px;box-shadow:var(--sh);padding:26px 22px;border-top:3px solid var(--blue)}
+.ac .yr{font-size:13px;color:var(--blue);font-weight:700}
+.ac b{display:block;font-size:17.5px;margin:8px 0 6px;letter-spacing:-.02em}
+.ac p{font-size:14px;color:var(--mute)}
+.certs{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:36px}
+.certs span{padding:10px 16px;border-radius:12px;background:#fff;border:1px solid var(--line);font-size:14px}
+.certs span b{color:var(--blue);margin-right:6px}
+@media(max-width:900px){.ach{grid-template-columns:1fr 1fr}}@media(max-width:520px){.ach{grid-template-columns:1fr}}
+
+/* 수주 + 연혁 */
+.split{display:grid;grid-template-columns:1.25fr 1fr;gap:20px}
+.split>*{min-width:0}
+.panel{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:30px}
+.panel h3{font-size:21px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center}
+.panel h3 small{font-size:12px;color:var(--mute);font-weight:500}
+.w{display:grid;grid-template-columns:1fr auto;gap:2px 14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.w:last-child{border:0}
+.w .o{font-weight:600}.w .m{color:var(--blue);font-weight:700}
+.w .d{grid-column:1/-1;font-size:13.5px;color:var(--mute)}
+.yrs{list-style:none}
+.yrs li{display:grid;grid-template-columns:64px 1fr;gap:12px;padding:12px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.yrs li:last-child{border:0}
+.yrs b{color:var(--blue)}
+@media(max-width:900px){.split{grid-template-columns:1fr}.panel{padding:24px 18px}}
+
+/* 고객지원 */
+.cta{border-radius:32px;background:linear-gradient(120deg,var(--blue),#0a2a8a);color:#fff;padding:52px;display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:center;position:relative;overflow:hidden}
+.cta::after{content:"";position:absolute;right:-100px;top:-100px;width:360px;height:360px;border-radius:50%;border:60px solid rgba(255,255,255,.06)}
+.cta h2{font-size:clamp(26px,3.4vw,40px);letter-spacing:-.03em;line-height:1.25}
+.cta p{color:#cbd8ff;margin-top:10px}
+.cta .tel{font-size:clamp(34px,4.4vw,54px);font-weight:700;display:block;margin-top:18px}
+.qk{display:grid;gap:10px;position:relative;z-index:1}
+.qk a{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-radius:16px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);font-weight:600;transition:.2s}
+.qk a:hover{background:rgba(255,255,255,.2)}
+.qk a span{font-size:13px;font-weight:400;color:#cbd8ff}
+@media(max-width:800px){.cta{grid-template-columns:1fr;padding:32px 20px;border-radius:24px}}
+
+footer{padding:60px 0 40px;color:var(--mute);font-size:14px}
+.ft{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:28px;padding-top:40px;border-top:1px solid var(--line)}
+.ft h5{color:var(--ink);font-size:15px;margin-bottom:10px}
+.copy{margin-top:32px;font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+@media(max-width:800px){.ft{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap hd">
+    <a class="logo" href="#top"><span class="mk"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="M4 20 12 4l8 16M7.5 13h9"/></svg></span><span><b class="en">ANYTEK<i>SYS</i></b><small>(주)에니텍시스</small></span></a>
+    <nav class="gnb" aria-label="주 메뉴"><a href="#biz">회사소개</a><a href="#kiosk">전자정부사업</a><a href="#energy">에너지사업</a><a href="#rnd">연구기술</a><a href="#support">고객지원</a><a href="#history">파트너</a></nav>
+    <a class="hcta" href="#support">문의하기 →</a>
+    <button class="mbtn" data-menu-btn aria-label="메뉴 열기" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<nav class="mnav" aria-label="모바일 메뉴"><a href="#biz">회사소개 <span>›</span></a><a href="#kiosk">전자정부사업 <span>›</span></a><a href="#energy">에너지사업 <span>›</span></a><a href="#rnd">연구기술 <span>›</span></a><a href="#support">고객지원 <span>›</span></a><a href="#history">파트너 <span>›</span></a><a class="hcta" href="tel:1577-9920">고객센터 1577-9920 전화하기</a></nav>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div class="kick">Since 1979 · Technology Diversification</div>
+    <h1>민원창구의 새로운 문화,<br><em>에니텍시스가 만듭니다</em></h1>
+    <p class="lead">대한민국 전자정부 민원발급 시장 1위. 관공서 민원발급기부터 친환경 풍력·하이브리드 가로등, 스마트 보건 키오스크까지.</p>
+    <div class="btns"><a class="btn pri" href="#biz">사업 분야 보기 →</a><a class="btn ghost" href="#support">상담·견적 문의</a></div>
+
+    <div class="device reveal" aria-hidden="true">
+      <div class="screen"><div class="screen-in">
+        <div><div class="s-h">고객의 삶의 질을 높이는<br>기술다각화 기업</div><div class="s-p">전자정부 · 신재생에너지 · 스마트 보건</div><span class="s-btn">제품 카탈로그</span></div>
+        <div class="s-chart"><small>풍력 발전량</small><b class="en">+34kW</b><div class="s-bars"><i style="height:30%"></i><i style="height:50%;animation-delay:.1s"></i><i style="height:42%;animation-delay:.2s"></i><i style="height:70%;animation-delay:.3s"></i><i style="height:58%;animation-delay:.4s"></i><i style="height:88%;animation-delay:.5s"></i><i style="height:100%;animation-delay:.6s"></i></div></div>
+        <div class="s-row"><span>자동인증기</span><span>통합증명발급기</span><span>무인민원발급창구</span><span>하이브리드 가로등</span></div>
+      </div></div>
+      <div class="base"></div>
+    </div>
+    <div class="glass">
+      <a class="g on reveal" href="#kiosk"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="2" width="14" height="20" rx="2"/><rect x="8" y="5" width="8" height="7" rx="1"/></svg></div><b>전자정부</b><span>민원발급 장비</span></a>
+      <a class="g reveal" href="#energy"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 12v10M12 12 6 4M12 12l9 2M12 12l-7 5"/></svg></div><b>에너지</b><span>풍력 · 가로등</span></a>
+      <a class="g reveal" href="#biz"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10Z"/></svg></div><b>스마트 보건</b><span>보건 키오스크</span></a>
+      <a class="g reveal" href="#biz"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg></div><b>식품기계</b><span>정밀 절단기</span></a>
+    </div>
+    <div class="strip en"><span>삶의 질 향상</span><span>·</span><span>지속성장</span><span>·</span><span>글로벌 경영</span></div>
+
+    <div class="stats reveal" style="text-align:left">
+      <div class="stat"><b class="en">No.1</b><span>전자정부 민원발급 시장</span></div>
+      <div class="stat"><b class="en"><span data-count="47" data-plain="1">47</span>년</b><span>1979년부터 쌓은 기술</span></div>
+      <div class="stat"><b class="en" data-count="27">27</b><span>특허 16 · 실용신안 11</span></div>
+      <div class="stat"><b class="en" data-count="200" data-suffix="+">200+</b><span>일본 수출 하이브리드 가로등</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="biz">
+  <div class="wrap">
+    <div class="sh reveal"><span class="tag en">BUSINESS</span><h2>하나의 기술력, 네 개의 사업</h2><p>관공서 담당자, 해외 조달 바이어, B2B 파트너가 찾는 제품으로 바로 이동하세요.</p></div>
+    <div class="bento">
+      <div class="b big reveal">
+        <div>
+          <span class="lbl en">01 · E-GOVERNMENT</span>
+          <h3 style="font-size:28px">전자정부사업</h3>
+          <p>관공서 민원행정 자동화 시장 1위. 일본 10여 개 지자체와 말레이시아 국세청에도 수출했습니다.</p>
+          <div class="list"><a href="#kiosk">자동인증기 <span>AT-50 · SD-50P →</span></a><a href="#kiosk">통합증명발급기 <span>IS-2000 NEW →</span></a><a href="#kiosk">무인민원발급창구 <span>AT-K300 →</span></a></div>
+        </div>
+        <svg viewBox="0 0 140 260" aria-hidden="true"><defs><linearGradient id="kb" x1="0" x2="1"><stop offset="0" stop-color="#22397a"/><stop offset=".5" stop-color="#3a5bb0"/><stop offset="1" stop-color="#1a2d63"/></linearGradient><linearGradient id="ks" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fe1ff"/><stop offset="1" stop-color="#1f5eff"/></linearGradient></defs><rect x="18" y="8" width="104" height="236" rx="14" fill="url(#kb)"/><rect x="28" y="22" width="84" height="104" rx="6" fill="#071026"/><rect x="32" y="26" width="76" height="96" rx="4" fill="url(#ks)"/><rect x="38" y="34" width="40" height="6" rx="3" fill="#fff"/><rect x="38" y="48" width="64" height="48" rx="4" fill="#fff" opacity=".3"/><rect x="38" y="104" width="64" height="10" rx="5" fill="#fff" opacity=".85"/><rect x="34" y="140" width="72" height="8" rx="4" fill="#0a1430"/><rect x="40" y="158" width="26" height="18" rx="4" fill="#0a1430"/><circle cx="90" cy="167" r="9" fill="#0a1430" stroke="#4ff0b6"/><rect x="10" y="244" width="120" height="10" rx="5" fill="#0f1a3c"/></svg>
+      </div>
+      <a class="b mid green reveal" href="#energy"><span class="arrow">↗</span><span class="lbl en">02 · ENERGY</span><h3>에너지사업</h3><p>도시형 소형 풍력, 하이브리드 가로등, 홈 그리드, IoT 스테이션.</p></a>
+      <a class="b mid reveal" href="#biz"><span class="arrow">↗</span><span class="lbl en">03 · HEALTH</span><h3>스마트 보건</h3><p>은평구 실증사업 — 시민 건강관리 서비스와 연결된 키오스크.</p></a>
+      <a class="b half reveal" href="#biz"><span class="arrow">↗</span><span class="lbl en">04 · FOOD MACHINERY</span><h3>식품기계사업</h3><p>정밀 가공 기술로 만든 식품 절단기. 홍보 동영상으로 작동 모습을 확인하세요.</p></a>
+      <a class="b half reveal" href="#rnd"><span class="arrow">↗</span><span class="lbl en">R&amp;D</span><h3>기업부설연구소</h3><p>2000년 설립. 문서 자동화부터 발전 제어, 보건 키오스크까지 융합 기술 개발.</p></a>
+    </div>
+  </div>
+</section>
+
+<section id="kiosk" class="kio-sec">
+  <div class="wrap kgrid">
+    <div class="kart reveal" aria-hidden="true">
+      <div class="ring" style="width:78%;aspect-ratio:1"></div><div class="ring" style="width:58%;aspect-ratio:1;animation-direction:reverse"></div>
+      <svg viewBox="0 0 140 260"><rect x="18" y="8" width="104" height="236" rx="14" fill="url(#kb)"/><rect x="28" y="22" width="84" height="104" rx="6" fill="#071026"/><rect x="32" y="26" width="76" height="96" rx="4" fill="url(#ks)"/><rect x="38" y="34" width="40" height="6" rx="3" fill="#fff"/><rect x="38" y="48" width="30" height="22" rx="4" fill="#fff" opacity=".35"/><rect x="72" y="48" width="30" height="22" rx="4" fill="#fff" opacity=".35"/><rect x="38" y="74" width="30" height="22" rx="4" fill="#fff" opacity=".35"/><rect x="72" y="74" width="30" height="22" rx="4" fill="#fff" opacity=".35"/><rect x="38" y="104" width="64" height="10" rx="5" fill="#fff" opacity=".85"/><rect x="34" y="140" width="72" height="8" rx="4" fill="#0a1430"/><rect x="40" y="158" width="26" height="18" rx="4" fill="#0a1430"/><circle cx="90" cy="167" r="9" fill="#0a1430" stroke="#4ff0b6"/><rect x="10" y="244" width="120" height="10" rx="5" fill="#0f1a3c"/></svg>
+      <div class="badge" style="left:6%;top:16%"><i>↕</i>화면 높이 조절</div>
+      <div class="badge" style="right:5%;top:40%"><i>♿</i>장애인 편의기능</div>
+      <div class="badge" style="left:9%;bottom:14%"><i>⟲</i>미수거 문서 자동 회수</div>
+    </div>
+    <div>
+      <span class="tag en reveal">AT-K200 · AT-K300</span>
+      <h2 class="reveal">누구나 혼자서 떼는<br>무인민원발급창구</h2>
+      <p class="reveal">24인치 대형 와이드 모니터와 상하 분할 화면. 휠체어 이용자, 어르신, 시각장애인 모두를 위해 설계했습니다.</p>
+      <div class="klist">
+        <div class="ki reveal"><span class="n en">1</span><div><b>키 높이에 맞춰 움직이는 화면</b><p>사용자 눈높이에 맞춰 화면이 위아래로 이동합니다.</p></div></div>
+        <div class="ki reveal"><span class="n en">2</span><div><b>개인정보 보호 특허</b><p>가져가지 않은 문서는 기기 안으로 자동 회수합니다.</p></div></div>
+        <div class="ki reveal"><span class="n en">3</span><div><b>장애인 정당한 편의기능</b><p>음성 안내, 점자 패드, 화면 확대 기능을 갖췄습니다.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="energy" class="en-sec">
+  <svg class="fan" viewBox="0 0 200 200" aria-hidden="true"><g fill="#4ff0b6"><path d="M100 100 L92 10 Q100 0 108 10Z"/><path d="M100 100 L92 10 Q100 0 108 10Z" transform="rotate(120 100 100)"/><path d="M100 100 L92 10 Q100 0 108 10Z" transform="rotate(240 100 100)"/></g></svg>
+  <div class="wrap">
+    <div class="sh reveal"><span class="tag en">RENEWABLE ENERGY</span><h2>초속 0.8m 바람에도 발전합니다</h2><p>스티로폼·비닐론 섬유·FRP 복합 소재로 직접 개발한 저소음·고효율 블레이드. 도심에서도 조용히 돌아갑니다.</p></div>
+    <div class="en-g">
+      <div class="mdl reveal"><div class="nm en">AWT3000A</div><div class="kw en">3kW</div><dl><dt>로터 직경</dt><dd>2,000mm</dd><dt>진입 풍속</dt><dd>2.5m/s</dd><dt>발전기 속도</dt><dd>300rpm</dd></dl></div>
+      <div class="mdl reveal"><div class="nm en">AWT10000</div><div class="kw en">10kW</div><dl><dt>로터 직경</dt><dd>2,000mm</dd><dt>진입 풍속</dt><dd>0.8m/s</dd><dt>발전기 속도</dt><dd>150rpm</dd></dl></div>
+      <div class="mdl reveal"><div class="nm en">AWT10000X</div><div class="kw en">10kW</div><dl><dt>로터 직경</dt><dd>6,000mm</dd><dt>진입 풍속</dt><dd>0.8m/s</dd><dt>발전기 속도</dt><dd>50rpm</dd></dl></div>
+      <div class="mdl reveal"><div class="nm en">AWT20000X</div><div class="kw en">20kW</div><dl><dt>로터 직경</dt><dd>6,000mm</dd><dt>진입 풍속</dt><dd>0.8m/s</dd><dt>발전기 속도</dt><dd>55rpm</dd></dl></div>
+    </div>
+    <div class="en-more">
+      <div class="reveal"><b>하이브리드 가로등 · 조달청 우수제품</b><span>풍력+태양광 독립형 전원. 안성시 31기, 일본 200여 기.</span></div>
+      <div class="reveal"><b>그린 홈 그리드</b><span>신재생에너지로 집에 자립형 전원을 공급합니다.</span></div>
+      <div class="reveal"><b>스마트 IoT 스테이션</b><span>IoT 센서·통신 장비에 끊김 없는 전원. DSJ 2018 출품.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="rnd">
+  <div class="wrap">
+    <div class="sh reveal"><span class="tag en">ACHIEVEMENTS</span><h2>기술로 인정받은 성과</h2><p>정부 기술 인증과 품질·환경 경영 인증으로 신뢰를 쌓아왔습니다.</p></div>
+    <div class="ach">
+      <div class="ac reveal"><div class="yr en">2018</div><b>국토교통부장관상</b><p>월드 스마트시티 위크 10대 우수기업</p></div>
+      <div class="ac reveal"><div class="yr en">2018</div><b>조달청 우수제품</b><p>신재생에너지 하이브리드 가로등 2종</p></div>
+      <div class="ac reveal"><div class="yr en">2021</div><b>녹색기술인증</b><p>소형 풍력발전 시스템</p></div>
+      <div class="ac reveal"><div class="yr en">2023~</div><b>실증사업 협약</b><p>은평구 스마트 보건 키오스크</p></div>
+    </div>
+    <div class="certs reveal">
+      <span><b>ISO</b>9001</span><span><b>ISO</b>14001</span><span><b>NT</b>신기술인정</span><span><b>KT</b>국산신기술</span><span><b>EM</b>우수품질</span><span><b>GS</b>SW 품질인증 3종</span><span><b>INNO-BIZ</b>A등급</span><span><b>Main-Biz</b></span><span><b>G-PASS</b></span><span><b>특허</b>16건</span><span><b>실용신안</b>11건</span>
+    </div>
+  </div>
+</section>
+
+<section id="history" style="padding-top:0">
+  <div class="wrap split">
+    <div class="panel reveal">
+      <h3>최근 공공 수주 실적 <small>조달청 나라장터</small></h3>
+      <div class="w"><span class="o">경기도 화성시</span><span class="m en">7,954만원</span><span class="d">2026.11 · 무인민원발급기 내부 본체 구입</span></div>
+      <div class="w"><span class="o">경기도 평택시</span><span class="m en">4,756만원</span><span class="d">2026.02 · 무인민원발급기 장애인 편의기능 업그레이드</span></div>
+      <div class="w"><span class="o">광주 남구</span><span class="m en">4,343만원</span><span class="d">2026.02 · 무인민원발급기 장애인 등 편의기능 개선</span></div>
+      <div class="w"><span class="o">충청남도 부여군</span><span class="m en">4,334만원</span><span class="d">2026.01 · 무인·통합민원발급기 유지보수</span></div>
+      <div class="w"><span class="o">서울특별시 강남구</span><span class="m en">4,069만원</span><span class="d">2026.01 · 통합증명발급기 유지 관리</span></div>
+    </div>
+    <div class="panel reveal">
+      <h3>걸어온 길</h3>
+      <ul class="yrs">
+        <li><b class="en">1979</b><span>사무기기 판매·임대사업 시작</span></li>
+        <li><b class="en">2000</b><span>(주)에니텍시스 상호 변경, 기업부설연구소 설립</span></li>
+        <li><b class="en">2005</b><span>일본 사가시청 자동교부기 업계 최초 수출</span></li>
+        <li><b class="en">2009</b><span>에너지사업부 신설</span></li>
+        <li><b class="en">2018</b><span>국토교통부장관상 · 조달청 우수제품</span></li>
+        <li><b class="en">2021</b><span>AT-K300 출시 · 녹색기술인증</span></li>
+        <li><b class="en">2023~</b><span>스마트 보건 키오스크 실증사업</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="support" style="padding-top:0">
+  <div class="wrap">
+    <div class="cta reveal">
+      <div><h2>설치 후에도<br>곁에 있습니다</h2><p>매년 상·하반기 두 차례 전국 관공서를 직접 찾아가 순회점검합니다.</p><a class="tel en" href="tel:1577-9920">1577-9920</a><p>대표 02-2027-1900 · sales@anytek.com</p></div>
+      <div class="qk"><a href="#support">전국 순회점검 일정 <span>연 2회 →</span></a><a href="#support">자료실 <span>펌웨어·매뉴얼 →</span></a><a href="http://agent.anytek.com">e대리점 <span>파트너 전용 →</span></a><a href="#support">제품 카탈로그 <span>PDF →</span></a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="ft">
+      <div><a class="logo" href="#top"><span class="mk"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="M4 20 12 4l8 16M7.5 13h9"/></svg></span><span><b class="en" style="color:var(--ink)">ANYTEK<i>SYS</i></b><small>(주)에니텍시스</small></span></a><p style="margin-top:14px">고객의 삶의 질을 높이는 기술다각화 기업</p></div>
+      <div><h5>본사</h5><p>서울특별시 금천구 디지털로9길 99, 12층 1213호 (가산동, 스타밸리)</p><p>T. 02-2027-1900 · F. 02-2027-1919</p></div>
+      <div><h5>화성 공장</h5><p>경기도 화성시 남양읍 남양로 93</p><p>T. 031-356-1942 · F. 031-357-1925</p><p>webmaster@anytek.com</p></div>
+    </div>
+    <div class="copy"><span>© <span data-year>2026</span> ANYTEKSYS Co., Ltd.</span><span>개인정보처리방침 · 이메일무단수집거부</span></div>
+  </div>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>

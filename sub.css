@@ -249,3 +249,9 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px;margin-top:60px;colo
 .ceo-photo figcaption small{display:block;color:var(--cyan);font-size:12.5px;letter-spacing:.1em}
 .ceo-photo figcaption b{font-size:22px}
 @media(max-width:700px){.ceo-photo{max-width:340px;width:100%;margin:0 auto}}
+
+/* 오시는 길: 지도 앱 버튼 */
+.acts.maps{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.acts.maps .btn{justify-content:center;padding:15px 12px;font-size:16px;font-weight:700}
+.btn.naver{background:#03c75a;color:#fff;box-shadow:0 8px 24px rgba(3,199,90,.28)}
+.btn.kakao{background:#fee500;color:#191919;box-shadow:0 8px 24px rgba(254,229,0,.22)}

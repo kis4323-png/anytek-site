@@ -95,7 +95,13 @@
         if (!e.isIntersecting) return;
         tabs.forEach((a) => a.classList.remove('on'));
         const a = map.get(e.target.id);
-        if (a) { a.classList.add('on'); a.scrollIntoView({ block: 'nearest', inline: 'center' }); }
+        if (a) {
+          a.classList.add('on');
+          /* 탭 줄만 옆으로 이동 (scrollIntoView는 페이지 스크롤을 멈추게 해서 쓰지 않음) */
+          const box = a.parentElement;
+          const left = a.offsetLeft - box.offsetLeft - (box.clientWidth - a.offsetWidth) / 2;
+          box.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
+        }
       });
     }, { rootMargin: '-35% 0px -60% 0px' });
     map.forEach((a, id) => { const s = document.getElementById(id); if (s) tabIO.observe(s); });

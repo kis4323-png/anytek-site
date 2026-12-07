@@ -1,0 +1,114 @@
+/* ─────────────────────────────────────────────
+   에니텍시스 B안(화이트 테크) · 하위 페이지 디자인
+   sub.css(공용 틀) 위에 덧씌우는 '밝은 테마'예요.
+   - 색은 아래 :root 안에서만 바꾸면 B안 하위 페이지 전체가 같이 바뀌어요.
+   - 칸 배치·크기 같은 '모양'은 sub.css에서 고치면 A·B 둘 다 바뀌어요.
+   ───────────────────────────────────────────── */
+:root{
+  --bg:#f3f6fc; --bg2:#ffffff; --card:#ffffff; --panel:#ffffff; --line:#dfe6f3;
+  --fg:#0b1430; --ink:#0b1430; --mute:#5b6787; --soft:#34405f;
+  --blue:#1f5eff; --blue2:#0a2a8a; --cyan:#00a3d1; --green:#0fa47a;
+  --sh:0 1px 2px rgba(15,30,80,.06),0 12px 32px rgba(15,30,80,.08);
+  --glow:0 10px 30px rgba(31,94,255,.28);
+}
+body{background:var(--bg);color:var(--fg)}
+.bgfx{background:radial-gradient(900px 500px at 50% -10%,rgba(31,94,255,.12),transparent 70%),radial-gradient(600px 400px at 95% 20%,rgba(0,184,230,.08),transparent 70%),var(--bg)}
+.bgfx::after{background-image:linear-gradient(rgba(31,94,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(31,94,255,.06) 1px,transparent 1px);background-size:48px 48px}
+
+/* 머리글 + 메뉴 */
+header{background:rgba(255,255,255,.88);box-shadow:0 1px 0 var(--line);border-bottom:0}
+.logo .mk{background:conic-gradient(from 210deg,var(--blue),var(--cyan),var(--blue));box-shadow:none}
+.logo b i{color:var(--blue)}
+nav.gnb>ul>li>a{color:#34405f}
+nav.gnb>ul>li:hover>a,nav.gnb>ul>li:focus-within>a,nav.gnb>ul>li.on>a{color:var(--blue)}
+nav.gnb>ul>li>a::after{background:var(--blue);box-shadow:none}
+.dd{background:#fff;border-color:var(--line);box-shadow:0 24px 60px rgba(15,30,80,.14)}
+.dd a{color:#34405f}
+.dd a:hover{background:#eef3ff;color:var(--blue)}
+.hcta{background:var(--ink);color:#fff;box-shadow:none}
+.mbtn{background:#fff}
+.mbtn span{background:var(--ink)}
+@media(max-width:1080px){
+  .mnav{background:rgba(255,255,255,.98)}
+  .mgrp ul a{background:#f1f5fd;color:#34405f}
+  .mgrp>button em{color:#fff}
+}
+
+/* 페이지 머리 */
+.subhero::after{border-color:rgba(31,94,255,.18)}
+.crumb a:hover{color:var(--blue)}
+.tag{color:var(--blue)}
+.subhero h1 .grad{background:linear-gradient(90deg,var(--blue),var(--cyan) 70%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.subtabs{background:rgba(255,255,255,.94);border-color:var(--line)}
+.subtabs a:hover{color:var(--blue);background:#eef3ff}
+.subtabs a.on{color:#fff;background:var(--blue);box-shadow:0 8px 20px rgba(31,94,255,.3)}
+
+/* 카드·상자: 흰 카드 + 부드러운 그림자 */
+.lead{color:var(--soft)}
+.box,.prod,.tblw,.yr,.list,details.q{background:var(--card);border-color:var(--line);box-shadow:var(--sh)}
+.box.hl{--fg:#ffffff;--soft:#d3ddf5;--mute:#a9b8e0;background:linear-gradient(150deg,#0b1d5c,#0a1233);border-color:transparent;color:#fff}
+.box.hl p,.box.hl .kv b{color:#a9b8e0}
+.box.hl .kv>div{background:rgba(255,255,255,.07)}
+.box.gr{background:linear-gradient(160deg,#e9fbf4,#f2f7ff);border-color:#bfeedd}
+.ic{background:#eef3ff;border-color:#d6e2ff;color:var(--blue)}
+.box.hl .ic{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.25);color:#fff}
+.num{background:linear-gradient(var(--blue2),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
+.box.hl .num{background:linear-gradient(#fff,#a9c4ff);-webkit-background-clip:text;background-clip:text}
+
+/* 제품 */
+.prod.main{background:radial-gradient(600px 400px at 100% 0,rgba(31,94,255,.10),transparent 60%),#fff;border-color:#c9d8ff}
+.prod .art{background:radial-gradient(circle at 50% 42%,#dfe9ff,#f3f6fc 72%);border-color:var(--line)}
+.prod .art.green{background:radial-gradient(circle at 50% 42%,#d9f6ea,#f3f6fc 72%)}
+.prod .art .ph{background:rgba(255,255,255,.85);color:var(--mute)}
+.model{color:var(--blue)}
+.badges span{border-color:#cddcff;background:#eef3ff;color:#1f3f99}
+.badges span.g{border-color:#bfeedd;background:#e9fbf4;color:#0b7a5a}
+.feats>div{background:#f6f8fd;border-color:var(--line)}
+.feats i{background:#e3f7ef;color:var(--green)}
+.sub-models>div{background:#f6f8fd}
+.sub-models ul{color:var(--soft)}
+.btn.pri{background:var(--blue);color:#fff;box-shadow:0 10px 30px rgba(31,94,255,.3)}
+.btn.ghost{background:#fff;border:1px solid var(--line);color:var(--ink)}
+
+/* 표 */
+table.t th{background:#f6f8fd}
+table.t td.b{color:var(--ink)}
+table.t tbody tr:hover{background:#f3f7ff}
+
+/* 연혁 */
+.yr>h3{background:linear-gradient(var(--blue2),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
+.yr li{color:var(--soft)}
+
+/* 목록 · FAQ */
+.row:hover{background:#f3f7ff}
+.row .cat{background:#e6f2ff;color:#0a6fa8}
+.row .cat.g{background:#e3f7ef;color:var(--green)}
+.row .dl:hover{border-color:var(--blue);color:var(--blue)}
+details.q summary::before{color:#fff}
+details.q summary::after{color:var(--blue)}
+details.q div{color:var(--soft)}
+
+/* 문의 양식 */
+.form input,.form select,.form textarea{background:#fff;border-color:#cfd9ec;color:var(--ink)}
+.form input:focus,.form select:focus,.form textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(31,94,255,.12)}
+.form .req{color:#e0455a}
+.formmsg.ok{background:#e9fbf4;border-color:#9fe3c8;color:#0b6b4f}
+.formmsg.err{background:#fff0f1;border-color:#f5b5bd;color:#b0283d}
+
+/* 정보 줄 · 지도 */
+.kv>div{background:#f6f8fd}
+.mapbox{background:linear-gradient(135deg,#e7efff,#f6f9ff);border-color:var(--line)}
+.mapbox::before{background-image:linear-gradient(rgba(31,94,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(31,94,255,.08) 1px,transparent 1px)}
+.mapbox .pin{background:var(--blue);box-shadow:0 0 0 8px rgba(31,94,255,.15),0 0 24px rgba(31,94,255,.5)}
+
+/* 대표이사 사진 */
+.ceo-photo{border-color:#c9d8ff;background:radial-gradient(circle at 50% 35%,#dfe9ff,#eef2f8 70%)}
+.ceo-photo figcaption{background:linear-gradient(transparent,rgba(11,20,48,.82));color:#fff}
+.ceo-photo figcaption small{color:#8fe3ff}
+
+/* 아래쪽 문의 띠 · 바닥글 */
+.ctaband{--soft:#dbe7ff;--mute:#dbe7ff;background:linear-gradient(120deg,var(--blue),var(--blue2));color:#fff;box-shadow:0 20px 50px rgba(31,94,255,.28)}
+footer{background:#fff;border-color:var(--line)}
+.smap h5,.ft h5{color:var(--ink)}
+.smap h5 a:hover,.smap a:hover{color:var(--blue)}
+.ph-note{color:#9a5b00;background:#fff6e5;border-color:#f3c77a}
